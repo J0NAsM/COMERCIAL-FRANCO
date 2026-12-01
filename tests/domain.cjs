@@ -2,8 +2,7 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = fs.existsSync('index.html') ? fs.readFileSync('index.html','utf8') : '';
-const script = source.match(/<script id="application">([\s\S]*?)<\/script>/)?.[1] || '';
+const script = require('./demo-source.cjs')();
 const disk = new Map();
 const context = {console, structuredClone, Intl, Date, Math, Number, String, Boolean, Array, Object, Map, Set, JSON, BigInt, RegExp, Error, Uint8Array, crypto:require('node:crypto').webcrypto, localStorage:{getItem:k=>disk.get(k)||null,setItem:(k,v)=>disk.set(k,v)}, window:{}, document:{addEventListener:()=>{}}, setTimeout, clearTimeout, URL, Blob, TextEncoder};
 vm.createContext(context); if(script) vm.runInContext(script,context);

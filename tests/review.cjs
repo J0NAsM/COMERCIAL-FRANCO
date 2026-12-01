@@ -2,9 +2,8 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = fs.readFileSync('index.html', 'utf8');
-const script = source.match(/<script id="application">([\s\S]*?)<\/script>/)?.[1];
-assert.ok(script, 'Complete inline application script exists');
+const script = require('./demo-source.cjs')();
+assert.ok(script, 'Complete extracted application domain exists');
 const disk = new Map();
 const context = {
   console, structuredClone, Intl, Date, Math, Number, String, Boolean, Array,
