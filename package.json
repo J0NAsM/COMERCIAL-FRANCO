@@ -1,0 +1,21 @@
+{
+  "name": "comercial-franco",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Tesorería compartida y gestión comercial configurable A/B",
+  "engines": {
+    "node": ">=24.13.0 <25"
+  },
+  "scripts": {
+    "format:check": "prettier --check \"app/**/*.{js,css,html}\" \"server/**/*.cjs\" \"tests/**/*.{js,cjs}\" \"tools/**/*.cjs\" package.json package-lock.json",
+    "start": "node --env-file-if-exists=.env server/main.cjs",
+    "test:domain": "node tests/domain.cjs && node tests/review.cjs",
+    "test:server": "node --test tests/server*.cjs tests/payables.cjs tests/operations.cjs tests/reviewer.cjs tests/access.cjs",
+    "test:migration": "node --test tests/migration.cjs",
+    "test": "npm run test:domain && npm run test:server && npm run test:migration",
+    "backup": "node tools/backup.cjs"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}

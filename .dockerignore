@@ -1,0 +1,11 @@
+*
+!app/
+!app/**
+!server/
+!server/**
+!package.json
+!tools/
+tools/*
+!tools/install/
+tools/install/*
+!tools/install/Dockerfile

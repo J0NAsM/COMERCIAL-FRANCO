@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#123e36" />
+    <title>Comercial Franco · Administración</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Comercial Franco</a><span id="identity">Administración</span
+      ><button id="refresh" hidden>Actualizar</button
+      ><button id="logout" hidden>Cerrar sesión</button>
+    </header>
+    <div id="message" role="status" aria-live="polite"></div>
+    <section id="login">
+      <h1>Ingresar al negocio</h1>
+      <p>Usá tu usuario asignado por administración.</p>
+      <form id="login-form">
+        <label>Usuario<input name="username" autocomplete="username" required /></label
+        ><label
+          >Contraseña<input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required /></label
+        ><button>Ingresar</button>
+      </form>
+      <p><a href="/demo/">Demostración de tesorería con datos ficticios</a></p>
+    </section>
+    <div id="workspace" hidden>
+      <nav aria-label="Módulos" id="navigation"></nav>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <footer>
+      Importes comerciales en guaraníes enteros. Los comprobantes internos no son facturas
+      electrónicas.
+    </footer>
+  </body>
+</html>
